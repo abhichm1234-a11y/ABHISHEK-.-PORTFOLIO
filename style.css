@@ -21,3 +21,32 @@
   .card { transition: none; }
   .card:hover { transform: none; }
 }
+
+
+/* Additional motion and light effects */
+.typing-line { color: #365be7; font: 600 16px Consolas, monospace; min-height: 24px; }
+.typing-cursor { animation: cursor-blink .8s steps(1) infinite; }
+@keyframes cursor-blink { 50% { opacity: 0; } }
+.art { isolation: isolate; }
+.art-top, .art-bottom { z-index: 2; }
+.orbit { z-index: 1; filter: drop-shadow(0 0 12px #91afff88); }
+.particles { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.particles i {
+  position: absolute; left: var(--x); top: var(--y);
+  width: 4px; height: 4px; border-radius: 50%; background: #d5e5ff;
+  box-shadow: 0 0 9px 2px #9bbaff99;
+  animation: particle-drift var(--duration) ease-in-out var(--delay) infinite;
+}
+@keyframes particle-drift {
+  0%, 100% { transform: translate(0, 0) scale(.7); opacity: .35; }
+  50% { transform: translate(14px, -22px) scale(1.3); opacity: 1; }
+}
+.section, .contact { transition: opacity .65s ease, transform .65s ease; }
+.reveal-pending { opacity: 0; transform: translateY(25px); }
+.primary { transition: transform .2s ease, box-shadow .2s ease; }
+.primary:hover { transform: translateY(-3px); box-shadow: 0 7px 20px #365be755; }
+@media (prefers-reduced-motion: reduce) {
+  .typing-cursor, .particles i { animation: none; }
+  .section, .contact, .primary { transition: none; }
+  .reveal-pending { opacity: 1; transform: none; }
+}
